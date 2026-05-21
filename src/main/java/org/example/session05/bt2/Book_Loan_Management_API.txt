@@ -1,0 +1,32 @@
+I. Mục tiêu: Thiết kế các endpoint RESTful cho chức năng quản lý Sách (Book) và Thẻ mượn (Loan).
+
+II. Bảng thiết kế API:
+
+| Chức năng | Method | URL | Query params (nếu có) | Status thành công | Status lỗi (ví dụ) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Lấy danh sách sách | GET | /books | ?page=1&limit=10&author=... | 200 OK | 400 Bad Request |
+| Lấy thông tin chi tiết một cuốn sách | GET | /books/{id} | | 200 OK | 404 Not Found |
+| Thêm sách mới | POST | /books | | 201 Created | 400 Bad Request |
+| Cập nhật thông tin sách (toàn bộ) | PUT | /books/{id} | | 200 OK | 404 Not Found |
+| Cập nhật số lượng sách (một phần) | PATCH | /books/{id} | | 200 OK | 404 Not Found |
+| Xóa sách | DELETE | /books/{id} | | 204 No Content | 404 Not Found |
+| Lấy danh sách thẻ mượn của một sách | GET | /books/{bookId}/loans | | 200 OK | 404 (sách không tồn tại) |
+| Tạo thẻ mượn mới | POST | /loans | | 201 Created | 400 (hết sách/sai bookId) |
+| Lấy chi tiết thẻ mượn | GET | /loans/{id} | | 200 OK | 404 Not Found |
+| Trả sách (cập nhật ngày trả) | PATCH | /loans/{id} | | 200 OK | 400 (đã trả rồi/sai data) |
+
+III. Mô tả tài nguyên:
+
+1. Sách (Book):
+- id: ID duy nhất của sách.
+- title: Tiêu đề sách.
+- author: Tác giả.
+- year: Năm xuất bản.
+- quantity: Số lượng hiện có trong kho.
+
+2. Thẻ mượn (Loan):
+- id: ID duy nhất của thẻ mượn.
+- bookId: ID của sách được mượn.
+- borrowerName: Tên người mượn.
+- borrowDate: Ngày mượn.
+- returnDate: Ngày trả (null nếu chưa trả).

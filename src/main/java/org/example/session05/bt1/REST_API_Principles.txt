@@ -1,0 +1,39 @@
+I. Mục tiêu: Nắm được các nguyên tắc chính khi thiết kế REST API.
+
+II. Yêu cầu trả lời:
+
+1. REST yêu cầu dùng danh từ (số nhiều) cho đường dẫn (URL), không dùng động từ. Đúng hay sai? Cho ví dụ đúng và sai.
+- Đúng. RESTful API nên sử dụng danh từ để đại diện cho tài nguyên.
+- Ví dụ đúng: GET /students, POST /students.
+- Ví dụ sai: GET /getAllStudents, POST /createStudent.
+
+2. Hãy tự cho 2 ví dụ đúng và 2 ví dụ sai cho API quản lý sinh viên.
+- Đúng: GET /students/1 (Lấy thông tin sinh viên ID 1), DELETE /students/5 (Xóa sinh viên ID 5).
+- Sai: POST /delete-student/5, GET /student/list.
+
+3. Các phương thức HTTP (GET, POST, PUT, DELETE) dùng để làm gì?
+
+| Method | Mục đích chính | Có body không? (thường) |
+| :--- | :--- | :--- |
+| GET | Lấy (đọc) dữ liệu từ máy chủ. | Không |
+| POST | Tạo mới một tài nguyên trên máy chủ. | Có |
+| PUT | Cập nhật toàn bộ tài nguyên (thay thế). | Có |
+| PATCH | Cập nhật một phần tài nguyên. | Có |
+| DELETE | Xóa một tài nguyên trên máy chủ. | Không |
+
+4. Phân biệt PUT và PATCH qua ví dụ nhỏ:
+Giả sử có một sản phẩm: { "id": 1, "name": "Bút bi", "price": 5000 }.
+- Nếu dùng PUT /products/1 với body { "name": "Bút mực" }: Sản phẩm sẽ bị ghi đè hoàn toàn. Nếu server không xử lý giữ lại giá cũ, thuộc tính "price" có thể bị mất hoặc trở thành null/mặc định (kết quả: { "id": 1, "name": "Bút mực", "price": null }).
+- Nếu dùng PATCH /products/1 với body { "name": "Bút mực" }: Chỉ thuộc tính "name" được cập nhật, các thuộc tính khác giữ nguyên (kết quả: { "id": 1, "name": "Bút mực", "price": 5000 }).
+- Giải thích sự khác biệt: PUT thay thế hoàn toàn đối tượng, PATCH chỉ cập nhật các trường được gửi lên.
+
+5. Mã trạng thái HTTP (status codes) Nêu ý nghĩa và cho ví dụ:
+
+| Mã | Ý nghĩa | Tình huống ví dụ |
+| :--- | :--- | :--- |
+| 200 | OK | Lấy danh sách sinh viên thành công. |
+| 201 | Created | Tạo mới một sinh viên thành công. |
+| 204 | No Content | Xóa sinh viên thành công (không trả về dữ liệu). |
+| 400 | Bad Request | Gửi dữ liệu tạo sinh viên thiếu trường bắt buộc. |
+| 404 | Not Found | Truy cập vào ID sinh viên không tồn tại. |
+| 500 | Internal Server Error | Lỗi kết nối cơ sở dữ liệu trên server. |
